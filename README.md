@@ -88,13 +88,3 @@ task-manager/
 
 There are 26 automated tests written with Jest and React Testing Library. They cover adding, editing, completing and deleting tasks, filters, search, sorting, undo, clearing completed tasks and saving to Local Storage.
 
-## Screenshots
-
-The `screenshots/` folder has images of the main screens, including both themes, adding and editing a task, filters and the mobile layout.
-
-## Possible improvements
-
-- Drag and drop to reorder tasks
-- Reminders for due dates
-- Sync tasks to a backend so they work across devices
-- Subtasks inside a task
