@@ -1,0 +1,266 @@
+/* TaskItem.module.css – scoped styles for a single task row */
+
+.item {
+  --cat: var(--accent);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 14px 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.3s;
+  animation: slideIn 0.35s var(--ease) both;
+}
+/* category colour strip on the left */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--cat);
+}
+.item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+/* ---------- checkbox ---------- */
+.check {
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid var(--border-strong);
+  background: transparent;
+  color: transparent;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.check:hover {
+  border-color: var(--accent);
+}
+.check:active {
+  transform: scale(0.9);
+}
+.check[aria-checked='true'] {
+  background: linear-gradient(135deg, var(--ok), #059669);
+  border-color: transparent;
+  color: #fff;
+  animation: pop 0.3s var(--ease);
+}
+
+/* ---------- text ---------- */
+.body {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+}
+.text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: break-word;
+  transition: color 0.2s;
+}
+.completed .text {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.completed {
+  opacity: 0.72;
+}
+.completed::before {
+  opacity: 0.35;
+}
+
+/* ---------- chips ---------- */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat);
+}
+.p_high {
+  color: var(--p-high);
+}
+.p_medium {
+  color: var(--p-medium);
+}
+.p_low {
+  color: var(--p-low);
+}
+.overdue {
+  color: var(--danger);
+  background: rgba(244, 63, 94, 0.1);
+  border-color: rgba(244, 63, 94, 0.25);
+}
+.today {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+/* ---------- actions ---------- */
+.actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.item:hover .actions,
+.item:focus-within .actions {
+  opacity: 1;
+}
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-faint);
+  transition: background 0.15s, color 0.15s;
+}
+.iconBtn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.danger:hover {
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--danger);
+}
+
+/* ---------- edit mode ---------- */
+.editing {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: none;
+}
+.editing:hover {
+  transform: none;
+}
+.editForm {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.editInput {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+.editInput:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.editRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.editRow select,
+.editRow input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.editActions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.ghostBtn,
+.saveBtn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+.ghostBtn {
+  background: transparent;
+  color: var(--text-muted);
+}
+.saveBtn {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* Touch screens have no hover – always show actions */
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
+@media (max-width: 640px) {
+  .item {
+    padding: 12px 10px 12px 14px;
+    gap: 10px;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 0;
+  }
+  .editActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
